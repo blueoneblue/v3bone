@@ -30,17 +30,24 @@ a{color:inherit}
 .bar img,#menu .row img{display:block;height:38px;width:auto;border-radius:3px}
 .burger{display:flex;align-items:center;gap:14px;background:none;border:0;color:inherit;font:500 .95rem "Jost",sans-serif;letter-spacing:.08em;cursor:pointer;padding:8px 0}
 .burger i{display:block;width:30px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.burger[aria-expanded="true"] i{border:0;height:0;position:relative}
+.burger[aria-expanded="true"] i::before,.burger[aria-expanded="true"] i::after{content:"";position:absolute;left:0;top:0;width:30px;border-top:1.5px solid currentColor}
+.burger[aria-expanded="true"] i::before{transform:rotate(30deg)}
+.burger[aria-expanded="true"] i::after{transform:rotate(-30deg)}
 .hero{padding:150px 0 84px;background:radial-gradient(110% 90% at 88% 0%,#262872 0%,#0B0E36 50%,#080B26 100%)}
 .hero h1{font-size:clamp(2.2rem,6vw,4.6rem);max-width:16ch}
 .rule{display:block;width:64px;height:1px;background:var(--gold);margin:26px 0 0}
 .hero p{max-width:50ch;color:var(--mist2);font-size:1.12rem;margin:22px 0 0}
-#menu{position:fixed;inset:0;z-index:50;background:var(--night);color:var(--mist);padding:calc(14px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow-y:auto}
+#menu{position:fixed;z-index:45;top:calc(66px + env(safe-area-inset-top,0px));right:max(24px,calc((100vw - 1200px)/2 + 24px));width:min(340px,calc(100vw - 32px));background:linear-gradient(160deg,#1D2170 0%,#0C0F3A 70%);color:var(--mist);border:1px solid rgba(201,178,124,.4);border-radius:18px;box-shadow:0 28px 60px rgba(0,0,0,.5);padding:10px 28px 22px;animation:drop .22s ease-out}
 #menu[hidden]{display:none}
-#menu .row{display:flex;justify-content:space-between;align-items:center;max-width:1200px;width:100%;margin:0 auto;padding:14px 0}
-#menu nav{margin:auto 0;max-width:1200px;width:100%;align-self:center}
-#menu nav a{display:block;font:500 clamp(2.4rem,9vw,5rem)/1.15 "Cormorant Garamond",Georgia,serif;text-decoration:none;padding:4px 0}
-#menu nav a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:10px}
-#menu small{max-width:1200px;width:100%;margin:0 auto;color:var(--mist2)}
+#menu nav a{display:block;font:500 1.85rem/1.2 "Cormorant Garamond",Georgia,serif;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(238,241,255,.12);transition:color .2s,padding-left .2s}
+#menu nav a:hover,#menu nav a:focus-visible{color:var(--gold);padding-left:8px}
+#menu .mfoot{margin-top:18px;color:var(--mist2);font-size:.92rem;line-height:1.6}
+#menu .mfoot b{display:block;color:var(--mist);font-weight:500}
+#scrim{position:fixed;inset:0;z-index:39;background:rgba(8,11,38,.5)}
+#scrim[hidden]{display:none}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#menu{animation:none}}
 section{padding:84px 0}
 h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:16px}
 .lead{color:var(--muted);max-width:58ch;margin:0 0 40px;font-size:1.08rem}
@@ -71,11 +78,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <button class="burger" id="open" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
 </div></header>
 
-<div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
-<div class="row"><img src="data:image/webp;base64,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" alt="BlinkOne" width="193" height="38"><button class="burger" id="close"><span>Close</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
-<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">What we do</a><a href="index.html#coverage">Coverage</a><a href="index.html#contact">Contact</a><a href="#top">Careers</a></nav>
-<small>hi@blinkone.in &nbsp;|&nbsp; +91 70 2535 7009</small>
+<div id="menu" hidden role="dialog" aria-label="Menu">
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">What we do</a><a href="index.html#coverage">Coverage</a><a href="news.html">News</a><a href="#top">Careers</a><a href="index.html#contact">Contact</a></nav>
+<div class="mfoot"><b>hi@blinkone.in</b>+91 70 2535 7009</div>
 </div>
+<div id="scrim" hidden></div>
 
 <main id="top">
 <div class="hero dark"><div class="wrap">
@@ -126,12 +133,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 var bar=document.getElementById("bar");
 function sc(){bar.classList.toggle("solid",window.scrollY>40)}
 window.addEventListener("scroll",sc,{passive:true});sc();
-var menu=document.getElementById("menu"),op=document.getElementById("open"),cl=document.getElementById("close");
-function show(v){menu.hidden=!v;op.setAttribute("aria-expanded",v?"true":"false");document.body.style.overflow=v?"hidden":"";(v?cl:op).focus();}
-op.addEventListener("click",function(){show(true)});
-cl.addEventListener("click",function(){show(false)});
-menu.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){show(false)})});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden)show(false)});
+var menu=document.getElementById("menu"),op=document.getElementById("open"),sc2=document.getElementById("scrim"),lab=op.querySelector("span");
+function show(v,back){menu.hidden=!v;sc2.hidden=!v;op.setAttribute("aria-expanded",v?"true":"false");lab.textContent=v?"Close":"Menu";if(v)menu.querySelector("a").focus();else if(back)op.focus();}
+op.addEventListener("click",function(){show(menu.hidden)});
+sc2.addEventListener("click",function(){show(false)});
+menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){show(false)})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden)show(false,true)});
 var role=document.getElementById("role");
 document.querySelectorAll("[data-role]").forEach(function(a){a.addEventListener("click",function(){role.value=a.getAttribute("data-role")})});
 var f=document.getElementById("f"),m=document.getElementById("msg");
