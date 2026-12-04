@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News and insights | BlinkOne Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FB;--ink:#12153B;--muted:#585F86;--card:#fff;--line:#DADEEF;--accent:#262872;--on-accent:#fff;--brand:#262872;--night:#080B26;--mist:#EEF1FF;--mist2:#A9B0D8;--gold:#C9B27C;--focus:#3F5BE0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F30;--ink:#EEF1FF;--muted:#A9B0D8;--card:#141847;--line:#2A2F66;--accent:#EEF1FF;--on-accent:#12153B;--focus:#9AAEFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0F30;--ink:#EEF1FF;--muted:#A9B0D8;--card:#141847;--line:#2A2F66;--accent:#EEF1FF;--on-accent:#12153B;--focus:#9AAEFF;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--night);scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.7 "Jost",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.01em}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dark{background:var(--night);color:var(--mist)}
+.dark :focus-visible,#menu :focus-visible{outline-color:#fff}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font:500 .95rem "Jost",sans-serif;letter-spacing:.06em;padding:13px 28px;border:0;border-radius:1px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.dark .btn{background:#fff;color:var(--brand)}
+.btn:hover{filter:brightness(.92)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top,0px);color:var(--mist);transition:background .3s}
+.bar.solid{background:rgba(8,11,38,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.bar img,#menu .row img{display:block;height:38px;width:auto;border-radius:3px}
+.burger{display:flex;align-items:center;gap:14px;background:none;border:0;color:inherit;font:500 .95rem "Jost",sans-serif;letter-spacing:.08em;cursor:pointer;padding:8px 0}
+.burger i{display:block;width:30px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.burger[aria-expanded="true"] i{border:0;height:0;position:relative}
+.burger[aria-expanded="true"] i::before,.burger[aria-expanded="true"] i::after{content:"";position:absolute;left:0;top:0;width:30px;border-top:1.5px solid currentColor}
+.burger[aria-expanded="true"] i::before{transform:rotate(30deg)}
+.burger[aria-expanded="true"] i::after{transform:rotate(-30deg)}
+.hero{padding:150px 0 84px;background:radial-gradient(110% 90% at 88% 0%,#262872 0%,#0B0E36 50%,#080B26 100%)}
+.hero h1{font-size:clamp(2.2rem,6vw,4.6rem);max-width:16ch}
+.rule{display:block;width:64px;height:1px;background:var(--gold);margin:26px 0 0}
+.hero p{max-width:50ch;color:var(--mist2);font-size:1.12rem;margin:22px 0 0}
+#menu{position:fixed;z-index:45;top:calc(66px + env(safe-area-inset-top,0px));right:max(24px,calc((100vw - 1200px)/2 + 24px));width:min(340px,calc(100vw - 32px));background:linear-gradient(160deg,#1D2170 0%,#0C0F3A 70%);color:var(--mist);border:1px solid rgba(201,178,124,.4);border-radius:18px;box-shadow:0 28px 60px rgba(0,0,0,.5);padding:10px 28px 22px;animation:drop .22s ease-out}
+#menu[hidden]{display:none}
+#menu nav a{display:block;font:500 1.85rem/1.2 "Cormorant Garamond",Georgia,serif;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(238,241,255,.12);transition:color .2s,padding-left .2s}
+#menu nav a:hover,#menu nav a:focus-visible{color:var(--gold);padding-left:8px}
+#menu .mfoot{margin-top:18px;color:var(--mist2);font-size:.92rem;line-height:1.6}
+#menu .mfoot b{display:block;color:var(--mist);font-weight:500}
+#scrim{position:fixed;inset:0;z-index:39;background:rgba(8,11,38,.5)}
+#scrim[hidden]{display:none}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#menu{animation:none}}
+section{padding:84px 0}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:16px}
+.lead{color:var(--muted);max-width:58ch;margin:0 0 40px;font-size:1.08rem}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:28px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows h3{font-size:1.9rem}.rows small{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
+.rows p{margin:0;color:var(--muted)}
+.alt{background:var(--card);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.8rem;margin-bottom:8px}.two p{margin:0;color:var(--muted)}
+form{display:grid;gap:16px;max-width:760px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:.92rem;letter-spacing:.04em}
+input,select,textarea{font:inherit;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:1px;padding:12px 14px}
+#msg{margin:0;padding:12px 14px;border-left:2px solid var(--gold);background:var(--bg);display:none}
+.note{margin:0;color:var(--muted);font-size:.95rem}
+footer{padding:28px 0;font-size:.92rem;color:var(--mist2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.two,.rows li{grid-template-columns:1fr}.rows li{gap:12px}.rows li .btn{justify-self:start}section{padding:64px 0}}
+@media(max-width:540px){.f2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+.feat{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.feat h2{font-size:clamp(2rem,4.4vw,3.4rem);margin:0}
+.feat p{color:var(--muted);margin:0 0 14px;font-size:1.08rem}
+.meta{color:var(--muted);font-size:.92rem;letter-spacing:.04em;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
+.card{display:block;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding-top:22px}
+.card h3{font-size:1.7rem;margin-bottom:10px}
+.card p:not(.meta){color:var(--muted);margin:0 0 14px}
+.card:hover h3,.feat:hover h2{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:8px;text-decoration-thickness:1px}
+.more{font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:1px}
+.reading .hero{display:none}
+#reader{padding-top:140px}
+.narrow{max-width:760px}
+#art h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:10px 0 28px}
+#art p:not(.meta){font-size:1.12rem;margin:0 0 20px}
+.cta{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.feat,.cards{grid-template-columns:1fr}.feat{gap:14px}}
+</style>
+</head>
+<body>
+<header class="bar dark" id="bar"><div class="wrap">
+<a href="index.html" aria-label="BlinkOne Media home"><img src="data:image/webp;base64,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" alt="BlinkOne" width="193" height="38"></a>
+<button class="burger" id="open" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+</div></header>
+
+<div id="menu" hidden role="dialog" aria-label="Menu">
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#services">What we do</a><a href="index.html#coverage">Coverage</a><a href="#top">News</a><a href="careers.html">Careers</a><a href="index.html#contact">Contact</a></nav>
+<div class="mfoot"><b>hi@blinkone.in</b>+91 70 2535 7009</div>
+</div>
+<div id="scrim" hidden></div>
+
+<main id="top">
+<div class="hero dark"><div class="wrap">
+<h1>News and insights</h1>
+<span class="rule" aria-hidden="true"></span>
+<p>Updates from BlinkOne and practical ideas on outdoor and digital outdoor advertising in Kerala and Tamil Nadu.</p>
+</div></div>
+<section id="list"><div class="wrap"><div id="grid"></div></div></section>
+<section id="reader" hidden><div class="wrap narrow"><a class="more" href="#all">All articles</a><article id="art"></article></div></section>
+</main>
+
+<footer class="dark"><div class="wrap"><span>© 2026 BlinkOne Media Advertising LLP. All rights reserved.</span><a href="index.html">Back to home</a></div></footer>
+
+<script>
+(function(){
+var bar=document.getElementById("bar");
+function sc(){bar.classList.toggle("solid",window.scrollY>40)}
+window.addEventListener("scroll",sc,{passive:true});sc();
+var menu=document.getElementById("menu"),op=document.getElementById("open"),sc2=document.getElementById("scrim"),lab=op.querySelector("span");
+function show(v,back){menu.hidden=!v;sc2.hidden=!v;op.setAttribute("aria-expanded",v?"true":"false");lab.textContent=v?"Close":"Menu";if(v)menu.querySelector("a").focus();else if(back)op.focus();}
+op.addEventListener("click",function(){show(menu.hidden)});
+sc2.addEventListener("click",function(){show(false)});
+menu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){show(false)})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden)show(false,true)});
+var A=[
+{id:"welcome-to-the-new-blinkone",title:"Welcome to the new BlinkOne website",date:"2026-12-04",cat:"News",sum:"Our new website brings campaign planning, coverage and careers together in one place.",body:["We have launched a new website for BlinkOne Media. It explains how we plan outdoor and digital outdoor campaigns across Kerala and Tamil Nadu, and it makes it easier to reach our team.","You will find our services, the districts and cities we cover, and the media we plan, from hoardings and unipoles to bus shelters and digital screens.","This page is where we will share company news and practical articles for brands that advertise outdoors. Check back for new posts."]},
+{id:"dooh-explained",title:"DOOH explained: what digital outdoor means for your brand",date:"2026-11-26",cat:"Insights",sum:"A plain-language guide to digital out-of-home advertising and when it makes sense.",body:["DOOH stands for digital out-of-home. It covers screens in public places, such as LED boards on roads, digital bus shelters and screens inside buses.","Unlike a printed board, a digital screen can show several ads in rotation and can be updated quickly. That helps when an offer, a price or a date changes during a campaign.","Static boards still work very well for steady brand presence at busy junctions. Many campaigns use both: static sites for constant visibility and digital screens for timely messages."]},
+{id:"choosing-the-right-site",title:"How to choose the right site for your campaign",date:"2026-11-12",cat:"Insights",sum:"Five questions to ask before you book a hoarding, unipole or bus shelter.",body:["Start with your customer, not the board. Where do they travel, shop or wait? A site that suits your audience will usually beat a bigger site that does not.","Then look at the practical side: how long can people see the board while approaching it, is it lit at night, and is the view clear of trees, wires and other boards.","Finally, keep the message short. A good outdoor creative can be read in a few seconds from a moving vehicle: one idea, large type and a clear brand name."]},
+{id:"why-outdoor-still-works",title:"Why outdoor still works in a digital age",date:"2026-10-29",cat:"Insights",sum:"Phones compete for attention. Roads and bus stops still reach people where they are.",body:["People spend a large part of their day outside their homes, travelling to work, school and the market. Outdoor advertising meets them there, without needing them to click or search.","A board cannot be skipped or blocked, and it stays in view for the whole campaign. That repetition helps people remember a brand.","Outdoor also works well beside digital marketing. A name seen on a junction often becomes the name people later search for online."]}
+];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fd(d){return new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}
+var grid=document.getElementById("grid"),rd=document.getElementById("reader"),lst=document.getElementById("list"),art=document.getElementById("art");
+function route(){
+var id=location.hash.slice(1),a=null;
+A.forEach(function(x){if(x.id===id)a=x});
+if(a){
+document.body.classList.add("reading");lst.hidden=true;rd.hidden=false;
+art.innerHTML='<p class="meta">'+esc(a.cat)+' &nbsp;|&nbsp; '+esc(fd(a.date))+'</p><h1>'+esc(a.title)+'</h1>'+a.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+'<div class="cta"><a class="btn" href="index.html#contact">Plan a campaign with us</a><a class="more" href="#all">Back to all articles</a></div>';
+document.title=a.title+" | BlinkOne Media";window.scrollTo(0,0);
+}else{
+document.body.classList.remove("reading");lst.hidden=false;rd.hidden=true;document.title="News and insights | BlinkOne Media";
+var f=A[0],h='<a class="feat" href="#'+f.id+'"><div><p class="meta">'+esc(f.cat)+' &nbsp;|&nbsp; '+esc(fd(f.date))+'</p><h2>'+esc(f.title)+'</h2></div><div><p>'+esc(f.sum)+'</p><span class="more">Read article</span></div></a><div class="cards">';
+A.slice(1).forEach(function(x){h+='<a class="card" href="#'+x.id+'"><p class="meta">'+esc(x.cat)+' &nbsp;|&nbsp; '+esc(fd(x.date))+'</p><h3>'+esc(x.title)+'</h3><p>'+esc(x.sum)+'</p><span class="more">Read article</span></a>'});
+grid.innerHTML=h+'</div>';
+}
+}
+window.addEventListener("hashchange",route);route();
+
+})();
+</script>
+</body>
+</html>
